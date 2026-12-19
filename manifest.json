@@ -3,19 +3,19 @@
     {
       "title": "Sponsor Pertama",
       "description": "Deskripsi banner pertama. Ganti dengan sponsor yang sebenarnya.",
-      "image_url": "https://USERNAME.github.io/REPOSITORY/banner-1.png",
+      "image_url": "https://github.com/ZLauncherDev/ads/blob/main/banner-1.png",
       "click_url": ""
     },
     {
       "title": "Sponsor Kedua",
       "description": "Deskripsi banner kedua. Ganti dengan sponsor yang sebenarnya.",
-      "image_url": "https://USERNAME.github.io/REPOSITORY/banner-2.png",
+      "image_url": "https://github.com/ZLauncherDev/ads/blob/main/banner-2.png",
       "click_url": ""
     },
     {
       "title": "Sponsor Ketiga",
       "description": "Deskripsi banner ketiga. Ganti dengan sponsor yang sebenarnya.",
-      "image_url": "https://USERNAME.github.io/REPOSITORY/banner-3.png",
+      "image_url": "https://github.com/ZLauncherDev/ads/blob/main/banner-3.png",
       "click_url": ""
     }
   ]
