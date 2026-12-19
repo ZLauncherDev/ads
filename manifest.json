@@ -1,6 +1,16 @@
 {
-  "title": "Sponsor ZACRAFT",
-  "description": "Slot sponsor ZLauncher. Ganti teks ini dengan deskripsi sponsor yang benar.",
-  "image_url": "https://USERNAME.github.io/REPOSITORY/banner.png",
-  "click_url": ""
+  "ads": [
+    {
+      "title": "Sponsor 1",
+      "description": "Deskripsi sponsor",
+      "image_url": "https://server/banner-1.png",
+      "click_url": ""
+    },
+    {
+      "title": "Sponsor 2",
+      "description": "Deskripsi sponsor",
+      "image_url": "https://server/banner-2.png",
+      "click_url": ""
+    }
+  ]
 }
