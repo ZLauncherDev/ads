@@ -1,58 +1,65 @@
-# Template server banner ZACRAFT
+# Template server banner ZACRAFT — banyak banner acak
 
-Folder ini adalah **template hosting statis**, bukan jaringan iklan dan belum menghasilkan pendapatan.
-File JSON dan gambar akan diambil ZLauncher melalui HTTPS.
+Folder ini adalah hosting statis untuk banner yang kamu kelola sendiri. Ini bukan jaringan iklan dan tidak otomatis menghasilkan pendapatan.
 
-## Isi folder
-- `manifest.json` — data satu banner.
-- `banner.png` — gambar placeholder. Ganti dengan banner sponsor yang memang kamu punya izin untuk tampilkan.
+## Cara kerja
+- `manifest.json` menyimpan daftar banner di dalam array `ads`.
+- ZLauncher memilih **satu banner secara acak** setiap kali slot iklan dimuat.
+- Untuk menambah banner, tambahkan objek baru ke array `ads` dan unggah file gambarnya.
+- Format manifest lama yang hanya berisi satu objek juga tetap didukung oleh launcher.
 
-## Hosting gratis dengan GitHub Pages
-Minta bantuan orang tua/wali untuk membuat atau mengelola akun/organisasi dan repositori jika diperlukan.
+## Menambah banner
+Setiap objek iklan memakai field:
+- `title`: judul sponsor.
+- `description`: deskripsi singkat.
+- `image_url`: URL gambar HTTPS (PNG, JPG, atau WebP).
+- `click_url`: URL HTTPS tujuan; boleh dikosongkan.
 
-1. Buat repositori GitHub bernama, misalnya `zacraft-ads`.
-2. Upload `manifest.json` dan `banner.png` ke root repositori.
-3. Buka **Settings → Pages**, pilih **Deploy from a branch**, pilih branch `main` dan folder `/ (root)`, lalu simpan.
-4. Setelah Pages aktif, alamat file biasanya:
-   - `https://USERNAME.github.io/REPOSITORY/manifest.json`
-   - `https://USERNAME.github.io/REPOSITORY/banner.png`
-5. Edit `manifest.json`: ganti `USERNAME` dan `REPOSITORY` pada `image_url` dengan alamat Pages milikmu.
-6. Jika sudah ada sponsor yang sah, isi `click_url` dengan alamat HTTPS resmi sponsor. Kalau belum ada, biarkan kosong.
-7. Commit perubahan dan tunggu Pages memperbarui file.
+Contoh:
 
-## Hubungkan ke ZLauncher
-Di `scripts/launcher.gd`, cari:
-
-```gdscript
-const AD_MANIFEST_URL := ""
+```json
+{
+  "ads": [
+    {
+      "title": "Sponsor Pertama",
+      "description": "Deskripsi banner pertama",
+      "image_url": "https://USERNAME.github.io/REPOSITORY/banner-1.png",
+      "click_url": ""
+    },
+    {
+      "title": "Sponsor Kedua",
+      "description": "Deskripsi banner kedua",
+      "image_url": "https://USERNAME.github.io/REPOSITORY/banner-2.png",
+      "click_url": ""
+    }
+  ]
+}
 ```
 
-Ganti dengan alamat `manifest.json` milikmu, misalnya:
+Pastikan setiap file gambar sudah diunggah dan URL-nya benar. Untuk menambah banner ketiga, keempat, dan seterusnya, salin satu objek di dalam array `ads`, ubah datanya, lalu pisahkan antarobjek dengan koma.
+
+## Hosting gratis dengan GitHub Pages
+1. Buat repositori, misalnya `zacraft-ads`.
+2. Unggah `manifest.json` dan semua file banner ke root repositori.
+3. Buka **Settings → Pages**, pilih **Deploy from a branch**, branch `main`, folder `/ (root)`, lalu simpan.
+4. Ganti `USERNAME` dan `REPOSITORY` pada seluruh `image_url`.
+5. Aktifkan Pages dan tunggu sampai URL HTTPS tersedia.
+
+URL manifest biasanya:
+`https://USERNAME.github.io/REPOSITORY/manifest.json`
+
+## Hubungkan ke ZLauncher
+Di `scripts/launcher.gd`, atur:
 
 ```gdscript
 const AD_MANIFEST_URL := "https://USERNAME.github.io/REPOSITORY/manifest.json"
 ```
 
-Gunakan URL HTTPS penuh. Jangan masukkan URL contoh sebelum repositorinya benar-benar dibuat.
+Ganti contoh URL dengan URL milikmu yang benar.
 
-## Format manifest
-`manifest.json` harus tetap memakai nama field ini:
-
-```json
-{
-  "title": "Sponsor ZACRAFT",
-  "description": "Deskripsi sponsor",
-  "image_url": "https://USERNAME.github.io/REPOSITORY/banner.png",
-  "click_url": ""
-}
-```
-
-ZLauncher saat ini menerima gambar PNG, JPG, atau WebP melalui HTTPS.
-`click_url` boleh kosong; tombol kunjungan sponsor tidak akan ditampilkan jika kosong.
-
-## Catatan penting
-- Ini hanya mendistribusikan banner yang kamu unggah sendiri; bukan platform periklanan otomatis.
-- Jangan mengambil gambar/logo pihak lain tanpa izin.
-- Jangan menaruh token, password, atau kunci rahasia di repositori publik.
-- Pastikan banner dan tautannya aman serta sesuai aturan.
-- Timer 15 detik di launcher tetap berjalan meskipun manifest tidak tersedia.
+## Catatan
+- Pemilihan acak terjadi setiap kali ZLauncher meminta manifest untuk menampilkan slot iklan.
+- Ini hanya mendistribusikan banner yang kamu unggah sendiri; bukan platform periklanan.
+- Gunakan gambar dan tautan yang memang kamu punya izin untuk tampilkan.
+- Jangan taruh password, token, atau kunci rahasia di repositori publik.
+- Timer 15 detik tetap berjalan meskipun server gagal diakses.
